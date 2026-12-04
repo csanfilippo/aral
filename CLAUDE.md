@@ -36,6 +36,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Requires Java 21+ (enforced in `settings.gradle.kts`; toolchain 21 via foojay resolver). Dependency and plugin versions live in `gradle/libs.versions.toml`.
 
 Version constraints:
+- Building needs JDK 21, but the published JVM and Android bytecode targets Java 17 (`jvmTarget = JVM_17`; the `jvm()` target also passes `-Xjdk-release=17` so JDK 21-only APIs fail to compile). Raising it drops consumers on older JDKs — a deliberate decision, not a bump.
 - AGP refuses to configure on a Gradle older than its minimum (AGP 9.5 needs Gradle 9.6+). When bumping both, edit `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties` first, then run `./gradlew wrapper` to refresh the jar and scripts.
 - The Kotlin version is consumer-facing: Kotlin/Native klibs built with a newer compiler cannot be read by older ones, so bumping Kotlin raises the minimum Kotlin for Apple consumers. Bump it deliberately, not as routine maintenance.
 - KGP 2.4.x and older will fail on Gradle 10 (enum attribute deprecation); KGP 2.5.0+ is required before moving to Gradle 10.

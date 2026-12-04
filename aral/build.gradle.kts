@@ -12,11 +12,16 @@ dependencies {
 }
 
 group = "it.calogerosanfilippo"
-version = "1.0.1"
+version = "1.0.2"
 
 kotlin {
 
-    jvm()
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+            freeCompilerArgs.add("-Xjdk-release=17")
+        }
+    }
 
     jvmToolchain(21)
 
@@ -31,9 +36,7 @@ kotlin {
 
             compileTaskProvider.configure {
                 compilerOptions {
-                    jvmTarget.set(
-                        JvmTarget.JVM_21
-                    )
+                    jvmTarget.set(JvmTarget.JVM_17)
                 }
             }
         }
