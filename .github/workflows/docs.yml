@@ -10,16 +10,16 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out aral
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 21
 
       - name: Check out site repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: csanfilippo/csanfilippo.github.io
           path: site

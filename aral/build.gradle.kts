@@ -54,13 +54,13 @@ kotlin {
 
     sourceSets {
 
-        val javaMain by creating {
+        val javaMain = create("javaMain") {
             dependsOn(commonMain.get())
         }
         jvmMain.get().dependsOn(javaMain)
         androidMain.get().dependsOn(javaMain)
 
-        val appleMain by creating {
+        val appleMain = create("appleMain") {
             dependsOn(commonMain.get())
         }
         iosArm64Main.get().dependsOn(appleMain)

@@ -1,12 +1,12 @@
 [versions]
-agp = "9.2.1"
+agp = "9.5.3"
 kotlin = "2.3.21"
 android-minSdk = "24"
 android-compileSdk = "37"
-vanniktechMavenPublish = "0.36.0"
+vanniktechMavenPublish = "0.37.0"
 kotlinx-coroutines = "1.11.0"
 turbine = "1.2.1"
-dokka = "2.2.0"
+dokka = "2.3.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
