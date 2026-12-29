@@ -2,6 +2,7 @@ package it.calogerosanfilippo.aral.xml
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOf
@@ -108,18 +109,18 @@ public class XMLParser internal constructor(private val xmlReader: XMLReader){
 
                 private fun flushCharacters() {
                     if (charactersBuffer.isNotEmpty()) {
-                        trySend(XMLParserEvent.CharactersFound(charactersBuffer.toString()))
+                        trySendBlocking(XMLParserEvent.CharactersFound(charactersBuffer.toString()))
                         charactersBuffer.clear()
                     }
                 }
 
                 override fun onDocumentStart() {
-                    trySend(XMLParserEvent.DocumentStart)
+                    trySendBlocking(XMLParserEvent.DocumentStart)
                 }
 
                 override fun onDocumentEnd() {
                     flushCharacters()
-                    trySend(XMLParserEvent.DocumentEnd)
+                    trySendBlocking(XMLParserEvent.DocumentEnd)
                 }
 
                 override fun onElementStart(
@@ -129,12 +130,12 @@ public class XMLParser internal constructor(private val xmlReader: XMLReader){
                     attributes: Map<String, String>,
                 ) {
                     flushCharacters()
-                    trySend(XMLParserEvent.ElementStartFound(name, namespaceURI, localName, attributes))
+                    trySendBlocking(XMLParserEvent.ElementStartFound(name, namespaceURI, localName, attributes))
                 }
 
                 override fun onElementEnd(name: String, namespaceURI: String?, localName: String) {
                     flushCharacters()
-                    trySend(XMLParserEvent.ElementEndFound(name, namespaceURI, localName))
+                    trySendBlocking(XMLParserEvent.ElementEndFound(name, namespaceURI, localName))
                 }
 
                 override fun onCharacters(characters: String) {
@@ -142,7 +143,7 @@ public class XMLParser internal constructor(private val xmlReader: XMLReader){
                 }
 
                 override fun onError(exception: Exception) {
-                    trySend(XMLParserEvent.Error(exception))
+                    trySendBlocking(XMLParserEvent.Error(exception))
                 }
             }
 
