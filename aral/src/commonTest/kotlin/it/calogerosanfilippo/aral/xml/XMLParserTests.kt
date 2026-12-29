@@ -1,12 +1,34 @@
 package it.calogerosanfilippo.aral.xml
 
 import app.cash.turbine.test
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
 class XMLParserTests {
+
+    @Test
+    fun `a small flow buffer preserves every event in document order`() = runTest {
+        val parser = XMLParserFactory.getParser()
+        val items = (0 until 100).joinToString("") { "<item>$it</item>" }
+
+        val events = parser.parse("<root>$items</root>").buffer(1).toList()
+
+        assertEquals(304, events.size)
+        assertEquals(XMLParserEvent.DocumentStart, events.first())
+        assertElementStart(events[1], "root")
+        repeat(100) { index ->
+            val offset = 2 + index * 3
+            assertElementStart(events[offset], "item")
+            assertCharacterEvent(events[offset + 1], index.toString())
+            assertElementEnd(events[offset + 2], "item")
+        }
+        assertElementEnd(events[302], "root")
+        assertEquals(XMLParserEvent.DocumentEnd, events.last())
+    }
 
     @Test
     fun `when the string to parse is empty the parser emits an error`() = runTest {
